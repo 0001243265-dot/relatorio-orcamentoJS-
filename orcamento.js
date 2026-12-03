@@ -44,6 +44,7 @@ Regras de negócio:
 Teste da função:
 Invoque a função passando as variáveis do projeto e guarde o resultado em uma constante chamada custoBruto.
 
+
 --------------------------------------------------------------------------------
 PARTE 3: CLASSIFICAÇÃO DO PORTE DO PROJETO (ESTRUTURA CONDICIONAL)
 --------------------------------------------------------------------------------
@@ -57,6 +58,8 @@ Regras de negócio:
 
 Teste da função:
 Guarde o porte retornado em uma constante chamada porteProjeto.
+
+
 
 --------------------------------------------------------------------------------
 PARTE 4: AVALIAÇÃO DE DESCONTO E CONDIÇÃO COMERCIAL
@@ -78,6 +81,9 @@ Regras de negócio:
 
 Teste da função:
 Guarde o desconto calculado em uma constante chamada valorDesconto.
+
+
+
 
 --------------------------------------------------------------------------------
 PARTE 5: TAXA DE URGÊNCIA (OPERADOR TERNÁRIO OU IF SIMPLES)
@@ -127,7 +133,7 @@ No final do arquivo:
 2. Execute a função gerarRelatorioProposta passando todos os dados processados.*/
 
 
-
+// atividade 1//
 const nomeCliente = "padariaCentral";
 const tipoProjeto = "E-COMMERCE";
 
@@ -147,3 +153,83 @@ console.log("Taxa de infraestrutura: R$", taxaInfraestrutura);
 console.log("Cliente parceiro recorrente:", clienteParceiro);
 console.log("Prazo urgente:", prazoUrgente);
 console.log("Código promocional:", codigoPromocional);
+
+
+
+
+//atividade 2//
+function calcularCustoBruto(horas, valorHora, taxaServidor = 120.00) {
+  const custoMaoDeObra = horas * valorHora;
+  const totalBruto = custoMaoDeObra + taxaServidor;
+  return totalBruto;
+}
+
+const custoBruto = calcularCustoBruto(horasEstimadas, valorPorHora, taxaServidorProjeto);
+
+
+
+
+//atividade 3//
+function classificarPorteProjeto(horas) {
+  if (horas <= 20) {
+    return "PORTE PEQUENO";
+  } else if (horas <= 50) {
+    return "PORTE MÉDIO";
+  } else {
+    return "PORTE GRANDE";
+  }
+}
+
+const porteProjeto = classificarPorteProjeto(horasEstimadas);
+
+//atividade 4 //
+function calcularDesconto(valorBruto, eParceiro, codigoCupom) {
+  const cupomOficial = 100;
+  const cupomValido = codigoCupom === cupomOficial;
+  let percentualDesconto = 0;
+
+  if (eParceiro && cupomValido) {
+    percentualDesconto = 0.15;
+  } else if (eParceiro) {
+    percentualDesconto = 0.10;
+  } else {
+    percentualDesconto = 0;
+  }
+
+  return valorBruto * percentualDesconto;
+}
+
+const valorDesconto = calcularDesconto(custoBruto, clienteParceiro, cupomDigitado);
+
+//atividade 5//
+function calcularTaxaUrgencia(valorBruto, prazoUrgente) {
+  return prazoUrgente === true ? valorBruto * 0.20 : 0;
+}
+
+const adicionalUrgencia = calcularTaxaUrgencia(custoBruto, entregaUrgente);
+
+
+//atividade 6//
+//Cliente: ${cliente}
+// Serviço: ${tipo} | Classificação: ${porte}
+
+//Valor Bruto dos Serviços:    R$ ${bruto.toFixed(2)}
+//Desconto Comercial Aplicado: R$ ${desconto.toFixed(2)}
+//Taxa Adicional de Urgência:  R$ ${urgencia.toFixed(2)}
+
+//VALOR TOTAL DA PROPOSTA:     R$ ${valorFinal.toFixed(2)}
+
+
+//atividade 7//
+
+const valorTotalProposta = custoBruto - valorDesconto + adicionalUrgencia;
+
+gerarRelatorioProposta(
+  nomeCliente,
+  tipoServico,
+  porteProjeto,
+  custoBruto,
+  valorDesconto,
+  adicionalUrgencia,
+  valorTotalProposta
+);
